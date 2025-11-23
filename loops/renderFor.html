@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Render for loop personas!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .container:not(:first-of-type) {
+            margin-top: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        /* Grid de personas */
+
+        .personas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .persona-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .persona-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .persona-card.masculino {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .persona-card.femenino {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .persona-card.felino {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+
+        .nombre {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+
+        .edad {
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .sexo {
+            font-size: 1em;
+            opacity: 0.9;
+            text-transform: capitalize;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        /* Grid de productos  */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .productos-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .productos-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .productos-card.frutas {
+            background: linear-gradient(90deg, rgba(42, 155, 78, 1) 0%, rgba(17, 209, 142, 1) 100%);
+        }
+
+        .productos-card.panaderia {
+            background: linear-gradient(90deg, rgba(155, 95, 42, 1) 0%, rgba(209, 161, 17, 1) 100%);
+        }
+
+        .productos-card.lacteos {
+            background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+        }
+
+        .productos-card.granos {
+            background: linear-gradient(90deg, rgba(149, 155, 42, 1) 0%, rgba(237, 221, 83, 1) 100%);
+        }
+
+        .productos-card.carnes {
+            background: linear-gradient(nulldeg, rgba(161, 76, 107, 1) 0%, rgba(186, 48, 60, 1) 50%, rgba(242, 5, 17, 1) 100%);
+        }
+
+        .tienda {
+            font-size: 1.5rem;
+            text-transform: capitalize;
+            margin-bottom: 10px;
+        }
+
+        .producto {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .precio {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .stock {
+            font-size: 1.3rem;
+            color: #d70a0a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Lista de personas</h1>
+        <div class="personas-grid" id="personasGrid">
+
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Lista de productos</h1>
+        <div class="productos-grid" id="productosGrid">
+
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+        const original = [
+            {
+                david: { edad: 30, sexo: "masculino" },
+                maria: { edad: 22, sexo: "femenino" },
+                teodoro: { edad: 4, sexo: "felino" },
+                juan: { edad: 30, sexo: "masculino" },
+                max: { edad: 21, sexo: "can" },
+            },
+        ];
+
+        let tarea = [];
+        for (const users of original) {
+            for (const name in users) {
+                const persona = {
+                    name,
+                    edad: users[name].edad,
+                    sexo: users[name].sexo
+                };
+                tarea.push(persona);
+            }
+        }
+
+        console.log(tarea);
+
+        //funcion para obtener el icono segun el sexo
+        const getIcon = (sexo) => {
+            switch (sexo) {
+                case "masculino": return '👨';
+                case "femenino": return '👩';
+                case "felino": return '🐱';
+                default: return '👤';
+            }
+        };
+
+        const renderPersonas = () => {
+            const grid = document.getElementById('personasGrid');
+            const cardsHTML = tarea
+                /*.filter((value) => value.sexo !== "felino") */  //primero filtralo
+                .map((params) => {  //luego mapealo
+                    const nuevoObjeto = {
+                        nombre: params.name,
+                        age: params.edad,
+                        sex: params.sexo
+                    }
+                    //console.log(nuevoObjeto);
+
+                    return `
+                <div class="persona-card ${params.sexo}">
+                    <div class="icon"> ${getIcon(params.sexo)} </div>
+                    <div class="nombre"> ${params.name} </div>
+                    <div class="edad"> ${params.edad} anios..</div>
+                    <div class="sexo"> ${params.sexo} </div>
+                </div>`
+                })
+                .join(''); //el join hace que se junten para que aprezcan uno a lado del otro
+            grid.innerHTML = cardsHTML;
+        };
+
+
+        const inventario = [
+            {
+                TiendaA: {
+                    manzanas: { precio: 2.5, stock: 100, categoria: "frutas" },
+                    pan: { precio: 1.2, stock: 50, categoria: "panaderia" },
+                    leche: { precio: 3.0, stock: 30, categoria: "lacteos" },
+                },
+
+                TiendaB: {
+                    platanos: { precio: 1.8, stock: 80, categoria: "frutas" },
+                    queso: { precio: 5.5, stock: 25, categoria: "lacteos" },
+                    arroz: { precio: 4.0, stock: 60, categoria: "granos" },
+                },
+
+                TiendaC: {
+                    naranjas: { precio: 2.2, stock: 70, categoria: "frutas" },
+                    yogurt: { precio: 2.8, stock: 40, categoria: "lacteos" },
+                },
+
+                TiendaD: {
+                    pollo: { precio: 8.5, stock: 20, categoria: "carnes" },
+                    pasta: { precio: 2.3, stock: 45, categoria: "granos" },
+                },
+            },
+        ];
+
+        let productos = [];
+
+        for (const tiendas of inventario) {
+            for (const tienda in tiendas) {
+                for (const producto in tiendas[tienda]) {
+                    const elementoInventario = {
+                        tienda,
+                        producto,
+                        precio: tiendas[tienda][producto].precio,
+                        stock: tiendas[tienda][producto].stock,
+                        categoria: tiendas[tienda][producto].categoria,
+                    };
+
+                    productos.push(elementoInventario);
+                }
+            }
+        }
+
+        console.log("productos", productos);
+
+        //funcion para obtener el icono segun la categoria 
+        const getProductIcon = (categoria) => {
+            switch (categoria) {
+                case "frutas": return '🍎';
+                case "granos": return '🌾';
+                case "lacteos": return '🥛';
+                case "carnes": return '🥩';
+                case "panaderia": return '🥐';
+            }
+
+        };
+
+        //funcion para renderizar productos
+        const categoriasOrden = ["frutas", "granos", "panaderia", "carnes", "lacteos"];
+
+        const renderProducto = () => {
+            const productosGrid = document.getElementById("productosGrid");
+
+            const HTML = categoriasOrden
+                .flatMap(categoria =>
+                    productos
+                        .filter(p => p.categoria === categoria)
+                        .map(renderCardProducto) // usamos una función template
+                )
+                .join("");
+
+            productosGrid.innerHTML = HTML;
+        };
+
+        const renderCardProducto = (p) => `
+            <div class="productos-card ${p.categoria}">
+                <div class="icon"> ${getProductIcon(p.categoria)} </div>
+                <div class="tienda"> ${p.tienda} </div>
+                <div class="producto"> ${p.producto} </div>
+                <div class="stock"><span>Stock: </span> ${p.stock}</div>
+                <div class="precio"><span>$ </span> ${p.precio}</div>
+            </div>
+        `;
+
+
+
+        // Ejecutar funcion cuando cargue la pagina
+        document.addEventListener("DOMContentLoaded", renderPersonas);
+        document.addEventListener("DOMContentLoaded", renderProducto);
+    </script>
+</body>
+
+</html>

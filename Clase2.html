@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 2 ejercicios de estructura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 00, 0.1);
+        }
+
+        .result-box {
+            min-height: 100px;
+            border-left: 4px solid #4a90e2;
+        }
+
+        @media (max-width: 640px) {
+            .flex-col-reverse {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-12">
+        <h1 class="text-4xl font-bold text-center text-blue-600 mb-12">
+            Ejercicios Javascript Interactivos
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Ejercicio de edad -->
+            <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+                        Ejercicio 1: Verificar Edad
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Este ejercicio evalua si una persona es mayor de edad o menor de edad basado en un valor
+                        numerico.
+                    </p>
+                    <div class="mb-6">
+                        <label for="edadInput" class="block text-sm font-medium text-gray-700 mb-2">
+                            Ingresa tu edad:
+                        </label>
+                        <div class="flex">
+                            <input type="number" id="edadInput" placeholder="Ej:20"
+                                class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-blue-500 focus:border-blue-500"
+                                min="0" max="120">
+
+                            <button onclick="verificarEdad()"
+                                class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Verificar
+                                edad</button>
+
+                            <!-- <input type="text" id="nombreInput" placeholder="Ej:Juan" class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-blue-500 focus:border-blue-500"> -->
+                        </div>
+                    </div>
+
+                    <!-- Resultado -->
+                    <div class="result-box bg-gray-50 p-4 rounded-md mb-4">
+                        <h3 class="font-medium text-gray-800">
+                            Resultado:
+                        </h3>
+                        <p id="edadResult" class="text-gray-800">
+                            Esperando resultado...
+                        </p>
+                    </div>
+                    <!-- Resultado -->
+                </div>
+            </div>
+
+            <!-- Ejercicio2 dias de la semana -->
+            <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+                        Ejercicio 2: Dias de la Semana
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Este ejercicio muestra el nombre del dia de la semana basado en un numero del 1 al 7.
+                    </p>
+                    <div class="mb-6">
+                        <label for="diaInput" class="block text-sm font-medium text-gray-700 mb-2">
+                            Ingresa un numero del 1-7:
+                        </label>
+                        <div class="flex">
+                            <input type="number" id="diaInput" placeholder="Ej:3"
+                                class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-blue-500 focus:border-blue-500"
+                                min="1" max="7" />
+                            <button
+                                class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                onclick="mostrarDiaSemana()">
+                                Mostrar Día
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Resultado -->
+                    <div class="result-box bg-gray-50 p-4 rounded-md mb-4">
+                        <h3 class="font-medium text-gray-800">
+                            Resultado:
+                        </h3>
+                        <p id="diaResult" class="text-gray-800">
+                            Esperando resultado...
+                        </p>
+                    </div>
+                    <!-- Resultado -->
+                </div>
+            </div>
+            <!-- Ejercicio3 arreglo ordenado -->
+            <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+                        Ejercicio 3: Ordenar un arreglo
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Este ejercicio ordena un arreglo que se ingrese en orden ascendente.
+                    </p>
+                    <div class="mb-6">
+                        <label for="arrayInput" class="block text-sm font-medium text-gray-700 mb-2">
+                            Ingresa un array:
+                        </label>
+                        <div class="flex">
+                            <input type="text" id="arrayInput" placeholder="[2, 3, 12, 45, -2]"
+                                class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-blue-500 focus:border-blue-500" />
+                            <button
+                                class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                onclick="ordenarArray()">
+                                Ordenar Arreglo
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Resultado -->
+                    <div class="result-box bg-gray-50 p-4 rounded-md mb-4">
+                        <h3 class="font-medium text-gray-800">
+                            Resultado:
+                        </h3>
+                        <p id="arrayResult" class="text-gray-800">
+                            Esperando resultado...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio4 Max Stock price -->
+            <div class="card bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+                        Ejercicio 4: Comprar y vender una accion una vez
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Este ejercicio recibe un arreglo que denote el precio de una accion y regresa la ganancia
+                        maxima. No hay necesidad de comprar si no es posible la ganancia.
+                    </p>
+                    <div class="mb-6">
+                        <label for="stockInput" class="block text-sm font-medium text-gray-700 mb-2">
+                            Ingresa un arreglo de precios:
+                        </label>
+                        <div class="flex">
+                            <input type="text" id="stockInput" placeholder="[12, 3, 1, 2, 3, 5]"
+                                class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-blue-500 focus:border-blue-500" />
+                            <button
+                                class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                onclick="buySellStock()">
+                                Maxima ganancia
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Resultado -->
+                    <div class="result-box bg-gray-50 p-4 rounded-md mb-4">
+                        <h3 class="font-medium text-gray-800">
+                            Resultado:
+                        </h3>
+                        <p id="stockResult" class="text-gray-800">
+                            Esperando resultado...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function verificarEdad() {
+            const edadInput = document.getElementById('edadInput'); //agarramos el input OJO no la cadena
+            const edadResult = document.getElementById('edadResult');
+            // const nombreResult = document.getElementById('nombreInput');
+            const edad = Number.parseInt(edadInput.value);
+            //isNaN es algo que no existe
+            if (Number.isNaN(edad)) {
+                edadResult.textContent = "Por favor ingresa una edad valida.";
+                edadResult.className = "text-red-600"; //le agrega esta clase al resultado
+                return;
+            } if (edad >= 18) {
+                edadResult.textContent = "Eres mayor de edad."
+                edadResult.className = 'text-green-600';
+            } else {
+                edadResult.textContent = "Eres menor de edad.";
+                edadResult.className = 'text-yellow-600';
+            }
+        }
+
+        function mostrarDiaSemana() {
+            const diaInput = document.getElementById('diaInput');
+            const diaResult = document.getElementById('diaResult');
+
+            const dia = Number.parseInt(diaInput.value);
+
+            switch (dia) {
+                case 1:
+                    mensaje = "Lunes";
+                    break;
+
+                case 2:
+                    mensaje = "Martes";
+                    break;
+                case 3:
+                    mensaje = "Miercoles";
+                    break;
+                case 4:
+                    mensaje = "Jueves";
+                    break;
+                case 5:
+                    mensaje = "Viernes";
+                    break;
+                case 6:
+                    mensaje = "Sabado";
+                    break;
+                case 7:
+                    mensaje = "Domingo";
+                    break;
+
+                default:
+                    mensaje = "Número inválido. Debe ser entre 1 y 7";
+                    diaResult.textContent = mensaje;
+                    diaResult.className = "text-red-600";
+                    return;
+            }
+
+            diaResult.textContent = `El dia numero ${dia} es ${mensaje}`;
+            diaResult.className = "text-green-600"
+        }
+
+        // Ordenar arreglo
+        function ordenarArray() {
+            const arrayInput = document.getElementById('arrayInput');
+            const arrayResult = document.getElementById('arrayResult');
+
+            let array;
+
+            try {
+                array = JSON.parse(arrayInput.value);
+            } catch (e) {
+                mostrarError("Ingresa un array válido");
+                return;
+            }
+
+            if (!Array.isArray(array)) {
+                mostrarError("Ingresa un array válido");
+                return;
+            }
+
+            let esvalido = true;
+            for (let i = 0; i < array.length; i++) {
+                if (typeof array[i] !== "number" || Number.isNaN(array[i])) {
+                    mostrarError("Ingresa un array válido");
+                    break;
+                }
+            }
+
+            quicksort(array, 0, array.length - 1);
+            arrayResult.textContent = "Array ordenado: " + JSON.stringify(array);
+            arrayResult.className = "text-green-600";
+        }
+
+        function mostrarError(msg) {
+            arrayResult.textContent = msg;
+            arrayResult.className = "text-red-600";
+        }
+
+        function quicksort(arr, left, right) {
+            if (left < right) {
+                partition_pos = partition(arr, left, right);
+                quicksort(arr, left, partition_pos - 1);
+                quicksort(arr, partition_pos + 1, right);
+            }
+        }
+
+        function partition(arr, left, right) {
+            let i = left;
+            let j = right - 1;
+            const pivot = arr[right]; //el pivote es el mas a la derecha
+            while (i < j) {
+                //recorremos i hasta right en busca de un numero mas grande o igual al pivote.
+                while (i < right && arr[i] < pivot) {
+                    i++;
+                }
+                //recorremos j hasta left en busca de un numero mas pequenio al pivote.
+                while (j > left && arr[j] >= pivot) {
+                    j--;
+                }
+                //al terminar los recorridos si i es menor a j, switcheamos los valores
+                if (i < j) {
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+            }
+
+            if (arr[i] > pivot) {
+                [arr[i], arr[right]] = [arr[right], arr[i]];
+            }
+
+            return i;
+        }
+
+        //obtener la ganancia maxima
+        function buySellStock() {
+            const stockArrayInput = document.getElementById('stockInput');
+            const stockResult = document.getElementById('stockResult');
+
+            let array;
+
+            try {
+                array = JSON.parse(stockArrayInput.value);
+            } catch (e) {
+                mostrarError("Ingresa un array válido");
+                return;
+            }
+
+            if (!Array.isArray(array)) {
+                mostrarError("Ingresa un array válido");
+                return;
+            }
+
+            let esvalido = true;
+            for (let i = 0; i < array.length; i++) {
+                if (typeof array[i] !== "number" || Number.isNaN(array[i])) {
+                    mostrarError("Ingresa un array válido");
+                    break;
+                }
+            }
+
+            const max_profit = maxBuySellStock(array);
+            stockResult.textContent = `La ganancia maxima que se puede obtener es ${max_profit}`;
+            stockResult.className = "text-green-600";
+        }
+
+        //obtener la ganancia maxima
+        function maxBuySellStock(arr) {
+            let min_price_so_far = Infinity;
+            let max_profit = 0;
+            console.log(arr)
+            for(price of arr){         
+                max_profit_sell_today = price - min_price_so_far;
+                max_profit = Math.max(max_profit, max_profit_sell_today);
+                min_price_so_far = Math.min(min_price_so_far, price);
+            }
+            return max_profit;
+        }
+
+
+
+    </script>
+</body>
+
+</html>

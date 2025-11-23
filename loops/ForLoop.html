@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase de foor Loops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .code-block {
+            font-family: "Courier New", monospace;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .example-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+
+        .output-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: monospace;
+            min-height: 50px;
+        }
+
+        .btn-run {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-run:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-4 p-6 border-b border-gray-300">
+            📚 for Loops en JavaScript - Clase Práctica
+        </h1>
+    </div>
+
+    <div class="grid lg-grid-cols-2 gap-6 p-6">
+        <!-- Ejemplo de saludar a estudiantes -->
+        <div class="example-card bg-gray-50 p-4 rounded-lg">
+            <h4 class="font-semibold text-gray-800 mb-3">
+                <i class="fas fa-users text-blue-500 mr-2"></i>
+                Saludar a todos los estudiantes!
+            </h4>
+            <p class="text-gray-600 mb-3 text-sm">
+                Queremos saludar a cada estudiante de la clase!
+            </p>
+            <div class="mb-3">
+                <label for="numStudents" class="block text-gray-700 text-sm font-medium mb-1">
+                    Cuantos estudiantes hay?
+                </label>
+                <input type="number" id="numStudents" class="border border-gray-300 rounded px-3 py-2 w-full" value="5"
+                    min="1" max="20" />
+            </div>
+            <button onclick="greetStudents()" class="btn-run text-white px-4 py-2 font-medium w-full mb-3">
+                <i class="fas fa-play mr-1"></i>Saludar a estudiantes
+            </button>
+            <div class="output-box" id="studentOutput">
+                Presiona el boton para ver el saludo!
+            </div>
+        </div>
+
+        <!-- Ejemplo 2 multiplicar cualquier numero -->
+        <div class="example-card bg-gray-50 p-4 rounded-lg">
+            <h4 class="font-semibold text-gray-800 mb-3">
+                <i class="fas fa-calculator text-green-500 mr-2"></i>
+                Tabla de multiplicar
+            </h4>
+            <p class="text-gray-600 mb-3 text-sm">
+                Genera la tabla de multiplicar de cualquier número:
+            </p>
+
+            <div class="mb-3">
+                <label class="block text-gray-700 text-sm font-medium mb-1">¿Qué tabla quieres?</label>
+                <input type="number" id="tableNumber" class="border border-gray-300 rounded px-3 py-2 w-full" value="3"
+                    min="1" max="12" />
+            </div>
+
+            <button onclick="showMultiplicationTable()"
+                class="btn-run text-white px-4 py-2 rounded font-medium w-full mb-3">
+                <i class="fas fa-play mr-1"></i> Crear tabla
+            </button>
+
+            <div class="output-box" id="tableOutput">
+                Presiona el botón para ver la tabla
+            </div>
+        </div>
+    </div>
+    <script>
+        function greetStudents() {
+            const numStudents = document.getElementById("numStudents").value;
+            const numStudentsResult = document.getElementById("studentOutput");
+
+            let cadenaSalida = "";
+
+            for (i = 1; i <= numStudents; i++) {
+                cadenaSalida += `Hola estudiante ${i}<br>`;
+            }
+
+            numStudentsResult.innerHTML = cadenaSalida;
+        }
+
+        const showMultiplicationTable = () => {
+            const tableNumber = document.getElementById("tableNumber").value;
+            let output = `<strong> Tabla del ${tableNumber}:</strong><br><br>`;
+
+            for (let i = 1; i <= 10; i++) {
+                const result = tableNumber * i;
+                output += `${tableNumber} X ${i} = ${result}<br>`;
+            }
+
+            document.getElementById("tableOutput").innerHTML = output;
+        };
+
+        // const original = [{
+        //     david: {edad:30, sexo:"masculino"},
+        //     maria: {edad:22, sexo: "femenino"},
+        //     teodoro: {edad:4, sexo:"felino"},
+        //     juan: {edad:30, sexo:"masculino"},
+        // }];
+
+        // console.log("original", original);
+
+        // let objeto = original[0];
+        // let tarea = [];
+
+        // for(nombre in objeto) {
+        //     let persona = {};
+        //     persona.nombre = nombre;
+        //     let propiedades = objeto[nombre];
+        //     for(prop in propiedades) {
+        //         persona[prop] = propiedades[prop];
+        //     }
+        //     tarea.push(persona)
+        // }
+        // console.log("tarea", tarea);
+
+        const original = [
+            {
+                david: { edad: 30, sexo: "masculino" },
+                maria: { edad: 22, sexo: "femenino" },
+                teodoro: { edad: 4, sexo: "felino" },
+                juan: { edad: 30, sexo: "masculino" },
+            },
+        ];
+
+        console.log("original", original);
+
+        let objeto = original[0];
+        let tarea = [];
+
+        for (const users of original) {
+            for (const name in users) {
+                const persona = {
+                    nombre: name,
+                    ...users[name]
+                }
+                tarea.push(persona);
+            }
+        }
+
+        console.log("tarea", tarea);
+    </script>
+</body>
+
+</html>

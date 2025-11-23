@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Game Tavern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&family=Pixelify+Sans:wght@400..700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Momo+Signature&family=Pixelify+Sans:wght@400..700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400..900&family=Momo+Signature&family=Pixelify+Sans:wght@400..700&display=swap"
+        rel="stylesheet">
+    <script src="https://kit.fontawesome.com/3a9e68eb58.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container-logo">
+            <div class="logo"></div>
+            <span>The Game Tavern</span>
+        </div>
+        <ul class="ul-container">
+            <li id="loggedIn">
+                <a href="#Home">
+                    <i class="fa-solid fa-user"></i>
+                    <span> Inicio de sesion</span>
+                    <div class="active-indicator"></div>
+                </a>
+                
+            </li>
+            <li id="shopping">
+                <a href="#Shop">
+                    <i class="fa-solid fa-cart-arrow-down"></i>
+                    <span> Shop</span>
+                    <div class="active-indicator"></div>
+                </a>
+            </li>
+            <li id="home">
+                <a href="#Home">
+                    <i class="fa-solid fa-house"></i>
+                    <span> Home</span>
+                    <div class="active-indicator"></div>
+                </a>
+            </li>
+        </ul>
+    </header>
+
+    <div id="conteItemsCarrusel">
+        <div class="itemCarrusel" id="itemCarrusel-1">
+            <div class="tarjetaCarrusel" id="tarjetaCarrusel-1">
+                <img src="./img/pokemon.jpg" alt="Pokemon">
+                <p class="position-texto-carrusel text-carrusel-1">DESCUBRE LOS ORIGENES DEL MUNDO POQUEMON...
+                    EMBARCATE EN LA LEYENDA DE ARCEUS!
+                </p>
+                <button class="btn btn-primary position-btn-carrusel">Apartalo ahora</button>
+            </div>
+            <div class="flechasCarrusel">
+                <a href="#itemCarrusel-3"><i class="fa-solid fa-chevron-left"></i></a>
+                <a href="#itemCarrusel-2"><i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <div class="itemCarrusel" id="itemCarrusel-2">
+            <div class="tarjetaCarrusel" id="tarjetaCarrusel-2">
+                <img src="./img/grand-theft-auto.jpg" alt="Grand Theft Auto">
+                <p class="position-texto-carrusel-2 text-carrusel-2">
+                    🌆 Bienvenido de vuelta a Vice City...
+                    Más salvaje, más brillante, más peligrosa que nunca.
+                </p>
+                <button class="btn btn-primary position-btn-carrusel">Apartalo ahora</button>
+            </div>
+            <div class="flechasCarrusel">
+                <a href="#itemCarrusel-1"><i class="fa-solid fa-chevron-left"></i></a>
+                <a href="#itemCarrusel-3"><i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <div class="itemCarrusel" id="itemCarrusel-3">
+            <div class="tarjetaCarrusel" id="tarjetaCarrusel-3">
+                <img src="./img//spiderman2.jpg" alt="Spiderman 2">
+                <button class="btn btn-primary position-btn-carrusel">Apartalo ahora</button>
+            </div>
+            <div class="flechasCarrusel">
+                <a href="#itemCarrusel-2"><i class="fa-solid fa-chevron-left"></i></a>
+                <a href="#itemCarrusel-1"><i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let isLogged = false;
+    let isShopping = false;
+    let isInHome = false;
+
+    
+    function updateActiveIndicator() {
+        // Para quitar el estado activo de todos los botones
+        document.querySelectorAll('.ul-container li').forEach(li => {
+            li.classList.remove('active');
+        });
+
+        if (isLogged) {
+            document.getElementById('loggedIn').classList.add('active');
+        }
+        if (isShopping) {
+            document.getElementById('shopping').classList.add('active');
+        }
+        if (isInHome) {
+            document.getElementById('home').classList.add('active');
+        }
+    }
+
+    document.getElementById("loggedIn").addEventListener('click', () => {
+        if (isLogged === true) {
+            isLogged = false
+            console.log("isLogged", isLogged)
+        } else {
+            isLogged = true
+            //seteamos todas las demas variables del nav a false
+            isShopping = false;
+            isInHome = false;
+            console.log("isLogged", isLogged)
+        }
+        updateActiveIndicator();
+    });
+
+    document.getElementById("shopping").addEventListener('click', () => {
+        if (isShopping === true) {
+            isShopping = false;
+            console.log("isShopping", isShopping)
+        }
+        else {
+            isShopping = true;
+            //seteamos todas las demas variables del nav a false
+            isLogged = false;
+            isInHome = false;
+            console.log("isShopping", isShopping)
+        }
+        updateActiveIndicator();
+    });
+
+    document.getElementById("home").addEventListener('click', () => {
+        if(isInHome === true) {
+            isInHome = false;
+            console.log('isInHome', isInHome);
+        }
+        else {
+            isInHome = true;
+            //seteamos todas las demas variables del nav a false
+            isLogged = false;
+            isShopping = false;
+            console.log('isInHome', isInHome);
+        }
+        updateActiveIndicator();
+    });
+
+
+</script>
+
+</html>
