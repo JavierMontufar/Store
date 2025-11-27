@@ -198,7 +198,7 @@
                 const persona = {
                     name,
                     edad: users[name].edad,
-                    sexo: users[name].sexo
+                    sexo: users[name].sexo,
                 };
                 tarea.push(persona);
             }
@@ -209,23 +209,28 @@
         //funcion para obtener el icono segun el sexo
         const getIcon = (sexo) => {
             switch (sexo) {
-                case "masculino": return '👨';
-                case "femenino": return '👩';
-                case "felino": return '🐱';
-                default: return '👤';
+                case "masculino":
+                    return "👨";
+                case "femenino":
+                    return "👩";
+                case "felino":
+                    return "🐱";
+                default:
+                    return "👤";
             }
         };
 
         const renderPersonas = () => {
-            const grid = document.getElementById('personasGrid');
+            const grid = document.getElementById("personasGrid");
             const cardsHTML = tarea
-                /*.filter((value) => value.sexo !== "felino") */  //primero filtralo
-                .map((params) => {  //luego mapealo
+                /*.filter((value) => value.sexo !== "felino") */ //primero filtralo
+                .map((params) => {
+                    //luego mapealo
                     const nuevoObjeto = {
                         nombre: params.name,
                         age: params.edad,
-                        sex: params.sexo
-                    }
+                        sex: params.sexo,
+                    };
                     //console.log(nuevoObjeto);
 
                     return `
@@ -234,12 +239,11 @@
                     <div class="nombre"> ${params.name} </div>
                     <div class="edad"> ${params.edad} anios..</div>
                     <div class="sexo"> ${params.sexo} </div>
-                </div>`
+                </div>`;
                 })
-                .join(''); //el join hace que se junten para que aprezcan uno a lado del otro
+                .join(""); //el join hace que se junten para que aprezcan uno a lado del otro
             grid.innerHTML = cardsHTML;
         };
-
 
         const inventario = [
             {
@@ -267,66 +271,72 @@
             },
         ];
 
-        let productos = [];
+        let organnicedInventoryByCategory = [];
 
-        for (const tiendas of inventario) {
-            for (const tienda in tiendas) {
-                for (const producto in tiendas[tienda]) {
-                    const elementoInventario = {
-                        tienda,
-                        producto,
-                        precio: tiendas[tienda][producto].precio,
-                        stock: tiendas[tienda][producto].stock,
-                        categoria: tiendas[tienda][producto].categoria,
-                    };
-
-                    productos.push(elementoInventario);
+        for (let store in inventario[0]) {
+            let products = inventario[0][store];
+            for (let product in products) {
+                let category = products[product].categoria;
+                if (!organnicedInventoryByCategory[category]) {
+                    organnicedInventoryByCategory[category] = [];
                 }
+                organnicedInventoryByCategory[category].push({
+                    tienda: store,
+                    producto: product,
+                    precio: products[product].precio,
+                    stock: products[product].stock,
+                });
             }
         }
 
-        console.log("productos", productos);
+        const formatoDeseado = Object.entries(organnicedInventoryByCategory).map(
+            ([category, items]) => ({
+                categoria: category,
+                data: items.flat(),
+            })
+        );
+        console.log("formatoDeseado", formatoDeseado);
 
-        //funcion para obtener el icono segun la categoria 
+        //funcion para obtener el icono segun la categoria
         const getProductIcon = (categoria) => {
             switch (categoria) {
-                case "frutas": return '🍎';
-                case "granos": return '🌾';
-                case "lacteos": return '🥛';
-                case "carnes": return '🥩';
-                case "panaderia": return '🥐';
+                case "frutas":
+                    return "🍎";
+                case "granos":
+                    return "🌾";
+                case "lacteos":
+                    return "🥛";
+                case "carnes":
+                    return "🥩";
+                case "panaderia":
+                    return "🥐";
             }
-
         };
-
-        //funcion para renderizar productos
-        const categoriasOrden = ["frutas", "granos", "panaderia", "carnes", "lacteos"];
 
         const renderProducto = () => {
             const productosGrid = document.getElementById("productosGrid");
 
-            const HTML = categoriasOrden
-                .flatMap(categoria =>
-                    productos
-                        .filter(p => p.categoria === categoria)
-                        .map(renderCardProducto) // usamos una función template
+            const HTML = formatoDeseado
+                .map((categoria, i) =>
+                    renderCardProducto(categoria.categoria, categoria.data)
                 )
                 .join("");
 
             productosGrid.innerHTML = HTML;
         };
 
-        const renderCardProducto = (p) => `
-            <div class="productos-card ${p.categoria}">
-                <div class="icon"> ${getProductIcon(p.categoria)} </div>
-                <div class="tienda"> ${p.tienda} </div>
-                <div class="producto"> ${p.producto} </div>
-                <div class="stock"><span>Stock: </span> ${p.stock}</div>
-                <div class="precio"><span>$ </span> ${p.precio}</div>
-            </div>
-        `;
+        const renderData = (data) =>
+            data.map(
+                (info) => `<div class="tienda"> ${info.tienda} </div>
+                <div class="producto"> ${info.producto} </div>
+                <div class="stock"><span>Stock:</span> ${info.stock}</div>
+                <div class="precio"><span>$ </span> ${info.precio}</div>`
+            );
 
-
+        const renderCardProducto = (p, data) => `<div class="productos-card ${p}">
+                <div class="icon"> ${getProductIcon(p)} </div>
+                <div>${renderData(data)}</div>
+            </div>`;
 
         // Ejecutar funcion cuando cargue la pagina
         document.addEventListener("DOMContentLoaded", renderPersonas);

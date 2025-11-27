@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de la vida diaria con while</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            font-size: 2.8em;
+            font-weight: 700;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .ejercicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+        }
+
+        .ejercicio {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ejercicio:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .ejercicio::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+        }
+
+        .ejercicio-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .ejercicio-numero {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+
+        .ejercicio h3 {
+            color: #333;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .descripcion {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .input-group label {
+            font-weight: 500;
+            color: #444;
+            min-width: 120px;
+        }
+
+        .input-group input {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .boton {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .boton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .codigo {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 13px;
+            margin: 15px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .resultado {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .ejercicios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .input-group input {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="ejercicio">
+        <div class="ejercicio-header">
+            <div class="ejercicio-numero">1</div>
+            <h3>⏰ Alarma despertador insistente!</h3>
+        </div>
+
+        <div class="descripcion">
+            Tu alarma suena cada 5 minutos hasta que te despiertes!, Cuantas veces va a sonar hasta que eso pase?
+        </div>
+        <div class="input-group">
+            <label for="minutosAlarma">Minutos para despertar</label>
+            <input type="number" id="minutosAlarma" value="30" min="5" max="120" />
+            <button class="boton" onclick="calcularAlarmas()">
+                ⏰ Simular alarma!
+            </button>
+        </div>
+
+        <!-- resultado -->
+        <div class="resultado" id="resultado1">
+            <span class="emoji">😴</span> Configura tu alarma y ve cuantas veces sonara!
+        </div>
+
+
+    </div>
+
+
+    <div class="ejercicio">
+        <div class="ejercicio-header">
+            <div class="ejercicio-numero">2</div>
+            <h3>Ahorro para vacaciones!</h3>
+        </div>
+
+        <div class="descripcion">
+            Ahorras dinero cada semana para tus vacaciones. Cuantas semanas necesitaras?
+        </div>
+        <div class="input-group">
+            <label for="metaAhorro">Meta de ahorro($):</label>
+            <input type="number" id="metaAhorro" value="1000" min="100" />
+            <label>Ahorro semanal($):</label>
+            <input type="number" id="ahorroSemanal" value="50" min="10" />
+            <button class="boton" onclick="calcularAhorro()">
+                Planificar ahorro
+            </button>
+        </div>
+
+        <!-- resultado -->
+        <div class="resultado" id="resultado2">
+            <span class="emoji">🏖️</span> Planifica tu ahorro y descubre cuando 
+            podras viajar!
+        </div>
+    </div>
+
+
+    <div class="ejercicio">
+        <div class="ejercicio-header">
+            <div class="ejercicio-numero">3</div>
+            <h3>Rutina de entrenamiento!</h3>
+        </div>
+
+        <div class="descripcion">
+            Quemas calorias haciendo ejercicio. Cuantos ejercicios tienes que hacer para llegar a la meta de calorias quemadas?
+        </div>
+        <div class="input-group">
+            <label for="metaCalorias">Calorias totales(kcal):</label>
+            <input type="number" id="metaCalorias" value="10000" min="100" />
+            <label>Calorias en ejercicio(kcal):</label>
+            <input type="number" id="quemaEjercicio" value="1000" min="10" />
+            <button class="boton" onclick="calcularEjercicio()">
+                Planificar ejercicio
+            </button>
+        </div>
+
+        <!-- resultado -->
+        <div class="resultado" id="resultado3">
+            <span class="emoji">🏋️‍♂️</span> Cuantas sesiones de entrenamiento hay que hacer para llegar a la meta de calorias quemadas?
+        </div>
+    </div>
+    
+    
+    <div class="ejercicio">
+        <div class="ejercicio-header">
+            <div class="ejercicio-numero">4</div>
+            <h3>Bateria de celular!</h3>
+        </div>
+
+        <div class="descripcion">
+            Simular bateria de celular, con la bateria total y el consumo por hora. Cuantas horas pasaran para que se acabe la bateria?
+        </div>
+        <div class="input-group">
+            <label for="bateriaTotal">Bateria total(mAh):</label>
+            <input type="number" id="bateriaTotal" value="10000" min="100" />
+            <label>Consumo por hora(mAh):</label>
+            <input type="number" id="consumoHora" value="1000" min="10" />
+            <button class="boton" onclick="simularBateriaDeCelular()">
+                Simular bateria del celular
+            </button>
+        </div>
+
+        <!-- resultado -->
+        <div class="resultado" id="resultado4">
+            <span class="emoji">🔋</span> Simulacion de una bateria y cuantas horas psaran para que se acabe la bateria?
+        </div>
+    </div>
+
+
+    <script>
+        // ejercicio1
+        const calcularAlarmas = () => {
+            let minutosTotal = Number.parseInt(document.getElementById("minutosAlarma").value);
+
+            let minutosPasados = 0;
+            let vecesAlarma = 0;
+            let resultado = "⏰ Siumulacion de alarma :<br><br>";
+
+            while (minutosPasados <= (minutosTotal - 5)) {
+                minutosPasados += 5;
+                vecesAlarma++;
+                resultado += "Ring Ring! alarma #" + vecesAlarma + "(minuto " + minutosPasados + ")<br>";
+            }
+
+            resultado += "<br> Finalmente despertase despues de " + vecesAlarma + " alarmas!";
+            document.getElementById("resultado1").innerHTML = resultado;
+        }
+
+
+        // ejercicio2
+        const calcularAhorro = () => {
+            let meta = Number.parseInt(document.getElementById("metaAhorro").value);
+            let ahorroSemanal = Number.parseInt(document.getElementById("ahorroSemanal").value);
+            let ahorroActual = 0;
+            let semanas = 0;
+            let resultado = "Plan de ahorro para vacaciones <br><br>";
+
+            while (ahorroActual < meta) {
+                ahorroActual += ahorroSemanal;
+                semanas++;
+                let progreso = Math.min((ahorroActual / meta) * 100, 100).toFixed(1);
+                resultado += "Semana " + semanas + ": $" + ahorroActual + "(" + progreso + "%)<br>"
+            }
+            resultado += "<br> Vacaciones alcanzadas en " + semanas +"semanas! a viajar!!";
+            document.getElementById("resultado2").innerHTML = resultado;
+        }
+
+        //ejercicio3
+        const calcularEjercicio = () => {
+            let metaCalorias = Number.parseInt(document.getElementById("metaCalorias").value);
+            let quemaEjercicio = Number.parseInt(document.getElementById("quemaEjercicio").value);
+            let quemaActual = 0;
+            let sesionEjercicio = 0;
+            let resultado = "Plan para sesiones de ejercicio <br><br>";
+
+            while (quemaActual < metaCalorias) {
+                quemaActual += quemaEjercicio;
+                sesionEjercicio++;
+                resultado += "Sesion de ejercicio " + sesionEjercicio + " : " + quemaActual + " calorias quemadas<br>";
+            }
+            resultado += "<br> Meta de calorias totales alcanzada en " + sesionEjercicio + " sesiones";
+            document.getElementById("resultado3").innerHTML = resultado;
+        }
+
+        //ejercicio4
+        const simularBateriaDeCelular = () => {
+            let bateriaTotal = Number.parseInt(document.getElementById("bateriaTotal").value);
+            let consumoHora = Number.parseInt(document.getElementById("consumoHora").value);
+            let consumoActual = 0;
+            let horas = 0;
+            let resultado = "Simulacion de bateria de celular <br><br>";
+
+            while (consumoActual < bateriaTotal) {
+                consumoActual += consumoHora;
+                horas++;
+                let progreso = Math.max(100-((consumoActual / bateriaTotal) * 100), 0).toFixed(1);
+                resultado += "Hora " + horas + ": " + Math.max((bateriaTotal-consumoActual), 0) + "mAh (" + progreso + "%)<br>"
+            }
+            resultado += "<br> Se acabo la bateria en  " + horas + " horas";
+            document.getElementById("resultado4").innerHTML = resultado;
+        }
+    </script>
+</body>
+
+</html>
